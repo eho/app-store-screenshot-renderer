@@ -1,0 +1,84 @@
+{
+  "outputDir": "output",
+  "template": {
+    "canvas": {
+      "width": 1320,
+      "height": 2868
+    },
+    "background": {
+      "stops": [
+        {
+          "offset": "0%",
+          "color": "#82a876"
+        },
+        {
+          "offset": "19%",
+          "color": "#82a876"
+        },
+        {
+          "offset": "24%",
+          "color": "#84aa79"
+        },
+        {
+          "offset": "31%",
+          "color": "#8db180"
+        },
+        {
+          "offset": "42%",
+          "color": "#99bc8d"
+        },
+        {
+          "offset": "70%",
+          "color": "#bddab1"
+        },
+        {
+          "offset": "84%",
+          "color": "#c2ddb6"
+        },
+        {
+          "offset": "100%",
+          "color": "#c1ddb4"
+        }
+      ]
+    },
+    "phone": {
+      "outer": {
+        "x": 113,
+        "y": 500,
+        "width": 1094,
+        "height": 2250,
+        "radius": 170
+      },
+      "screen": {
+        "x": 162,
+        "y": 534,
+        "width": 999,
+        "height": 2172,
+        "radius": 126
+      }
+    },
+    "title": {
+      "top": 132,
+      "fontSize": 106,
+      "lineHeight": 1.12,
+      "fontWeight": 800,
+      "color": "#ffffff",
+      "shadowColor": "#264733",
+      "shadowOpacity": 0.42,
+      "shadowDy": 8,
+      "shadowBlur": 5
+    }
+  },
+  "slides": [
+    {
+      "output": "01.png",
+      "source": "input/raw-screenshot.png",
+      "title": {
+        "lines": [
+          "Understand Every",
+          "Word"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "app-store-screenshot-renderer",
+  "version": "0.1.0",
+  "description": "Config-driven CLI for composing App Store Connect marketing screenshots from raw app screenshots.",
+  "license": "MIT",
+  "packageManager": "bun@1.3.3",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "app-store-screenshot-renderer": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "render:example": "bun src/cli.ts --config examples/iphone-6-9/manifest.json"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.3",
+    "@types/node": "^25.0.1",
+    "typescript": "^5.9.3"
+  }
+}
