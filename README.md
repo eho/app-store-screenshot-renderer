@@ -211,20 +211,17 @@ bun run release:check
 Preview the npm publish payload:
 
 ```bash
-bun publish --dry-run
+npm publish --dry-run --access public
 ```
 
 Publish to npm:
 
 ```bash
-bun publish
+npm publish --access public
 ```
 
-You can also pass public access explicitly:
-
-```bash
-bun publish --access public
-```
+Use npm for the final publish path. Bun can pack the package, but npm publish is
+the more reliable first-publish path for new public scoped packages on npmjs.
 
 ## License
 

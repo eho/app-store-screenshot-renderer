@@ -26,7 +26,7 @@
     }
   },
   "bin": {
-    "app-store-screenshot-renderer": "./dist/cli.js"
+    "app-store-screenshot-renderer": "dist/cli.js"
   },
   "publishConfig": {
     "access": "public"
@@ -45,7 +45,8 @@
     "render:example": "bun src/cli.ts --config examples/iphone-6-9/manifest.json",
     "render:example:dist": "bun run build && node dist/cli.js --config examples/iphone-6-9/manifest.json",
     "pack:dry-run": "bun pm pack --dry-run",
-    "release:check": "bun run test && bun run typecheck && bun run pack:dry-run",
+    "publish:dry-run": "npm publish --dry-run --access public",
+    "release:check": "bun run test && bun run typecheck && bun run pack:dry-run && bun run publish:dry-run",
     "prepack": "bun run build",
     "prepublishOnly": "bun run test && bun run typecheck && bun run build"
   },

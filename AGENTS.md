@@ -29,6 +29,7 @@ Use these commands from the repository root unless noted otherwise.
 - Render example: `bun run render:example`
 - Built CLI smoke test: `bun run render:example:dist`
 - Package dry run: `bun run pack:dry-run`
+- npm publish dry run: `bun run publish:dry-run`
 - Release verification: `bun run release:check`
 
 Prefer these scripts over invoking underlying tools directly unless there is a specific reason.

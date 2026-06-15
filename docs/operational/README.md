@@ -11,21 +11,18 @@ Before publishing:
 ```bash
 bun install
 bun run release:check
-bun publish --dry-run
+npm publish --dry-run --access public
 ```
 
 Publish:
 
 ```bash
-bun publish
+npm publish --access public
 ```
 
-You can also pass public access explicitly:
+Use npm for the final publish path. Bun can pack the package, but npm publish is
+the more reliable first-publish path for new public scoped packages on npmjs.
 
-```bash
-bun publish --access public
-```
-
-`release:check` runs tests, typecheck, and a dry-run package pack. `prepack`
-builds `dist/` so the npm payload contains the generated CLI, library entrypoint,
-and declarations.
+`release:check` runs tests, typecheck, a dry-run package pack, and an npm publish
+dry run. `prepack` builds `dist/` so the npm payload contains the generated CLI,
+library entrypoint, and declarations.
