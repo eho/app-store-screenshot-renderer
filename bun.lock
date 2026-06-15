@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "app-store-screenshot-renderer",
+      "name": "@edwinho/app-store-screenshot-renderer",
       "dependencies": {
         "sharp": "^0.34.5",
       },

@@ -12,3 +12,12 @@ The render pipeline is:
 6. Composite all layers into a PNG.
 
 The project exports both a CLI (`src/cli.ts`) and library functions (`src/index.ts`).
+The npm package publishes as `@edwinho/app-store-screenshot-renderer`, exposes
+the command as `app-store-screenshot-renderer`, and ships the built `dist/`
+files plus the neutral example manifest/assets.
+
+Release packaging is driven by package scripts:
+
+- `prepack` builds `dist/` before pack/publish.
+- `release:check` runs tests, typecheck, and `bun pm pack --dry-run`.
+- `render:example:dist` smoke-tests the built CLI entrypoint.

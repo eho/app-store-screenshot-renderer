@@ -1,12 +1,24 @@
 {
-  "name": "app-store-screenshot-renderer",
+  "name": "@edwinho/app-store-screenshot-renderer",
   "version": "0.1.0",
   "description": "Config-driven CLI for composing App Store Connect marketing screenshots from raw app screenshots.",
   "license": "MIT",
+  "keywords": [
+    "app-store",
+    "app-store-connect",
+    "screenshots",
+    "screenshot",
+    "cli",
+    "sharp"
+  ],
   "packageManager": "bun@1.3.3",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -16,8 +28,13 @@
   "bin": {
     "app-store-screenshot-renderer": "./dist/cli.js"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist",
+    "examples/iphone-6-9/manifest.json",
+    "examples/iphone-6-9/input/raw-screenshot.png",
     "README.md",
     "LICENSE"
   ],
@@ -25,7 +42,12 @@
     "build": "tsc -p tsconfig.json",
     "test": "bun test",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "render:example": "bun src/cli.ts --config examples/iphone-6-9/manifest.json"
+    "render:example": "bun src/cli.ts --config examples/iphone-6-9/manifest.json",
+    "render:example:dist": "bun run build && node dist/cli.js --config examples/iphone-6-9/manifest.json",
+    "pack:dry-run": "bun pm pack --dry-run",
+    "release:check": "bun run test && bun run typecheck && bun run pack:dry-run",
+    "prepack": "bun run build",
+    "prepublishOnly": "bun run test && bun run typecheck && bun run build"
   },
   "dependencies": {
     "sharp": "^0.34.5"

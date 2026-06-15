@@ -1,5 +1,7 @@
 #!/usr/bin/env node
+import { realpathSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { formatRenderPlan, renderFromManifest } from "./render.js";
 
 type CliOptions = {
@@ -91,11 +93,11 @@ async function main(): Promise<void> {
     slideOutput: options.slideOutput,
     dryRun: options.dryRun,
   });
-  const baseDir = path.dirname(manifestPath);
+  const planBaseDir = options.baseDir ? path.resolve(options.baseDir) : path.dirname(manifestPath);
 
   for (const plan of plans) {
     if (options.dryRun) {
-      console.log(formatRenderPlan(baseDir, plan));
+      console.log(formatRenderPlan(planBaseDir, plan));
     } else {
       console.log(`Rendered ${path.relative(process.cwd(), plan.outputPath)}`);
     }
@@ -110,7 +112,21 @@ function readRequiredArg(argv: string[], index: number, flag: string): string {
   return value;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+export function isCliEntrypoint(entryPath = process.argv[1]): boolean {
+  if (!entryPath) {
+    return false;
+  }
+
+  const modulePath = fileURLToPath(import.meta.url);
+
+  try {
+    return realpathSync(modulePath) === realpathSync(entryPath);
+  } catch {
+    return modulePath === path.resolve(entryPath);
+  }
+}
+
+if (isCliEntrypoint()) {
   main().catch((error: unknown) => {
     const message = error instanceof Error ? error.message : String(error);
     console.error(message);
