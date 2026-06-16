@@ -86,6 +86,10 @@ bun run render:example
 
 The example manifest lives at [`examples/iphone-6-9/manifest.json`](examples/iphone-6-9/manifest.json).
 
+Example output:
+
+<img src="assets/example-iphone-6-9.png" alt="Example App Store screenshot rendered with a green gradient background, title text, and an iPhone frame" width="360" />
+
 ## Manifest
 
 ```json

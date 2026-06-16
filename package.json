@@ -1,6 +1,6 @@
 {
   "name": "@edwinho/app-store-screenshot-renderer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Config-driven CLI for composing App Store Connect marketing screenshots from raw app screenshots.",
   "license": "MIT",
   "keywords": [
@@ -33,6 +33,7 @@
   },
   "files": [
     "dist",
+    "assets/example-iphone-6-9.png",
     "examples/iphone-6-9/manifest.json",
     "examples/iphone-6-9/input/raw-screenshot.png",
     "README.md",
